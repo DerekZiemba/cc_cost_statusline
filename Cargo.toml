@@ -1,6 +1,6 @@
 [package]
 name = "dzmba-cc_cost_statusline"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.87"
 description = "Fast Claude Code statusline: cost, tokens, cache usage, model, and prompt-cache expiry"
