@@ -28,18 +28,21 @@ Installs to `~/.cargo/bin`
 
 #### Prebuilt
 
-**bash**: 
+**bash**:  
 `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/DerekZiemba/cc_cost_statusline/releases/latest/download/dzmba-cc_cost_statusline-installer.sh | sh`
-**pwsh**: 
+
+**pwsh**:  
 `powershell -ExecutionPolicy Bypass -c "irm https://github.com/DerekZiemba/cc_cost_statusline/releases/latest/download/dzmba-cc_cost_statusline-installer.ps1 | iex"`
+
+#### From crates.io
+
+Published as [`dzmba-cc_cost_statusline`](https://crates.io/crates/dzmba-cc_cost_statusline); the command it installs is `cc_cost_statusline`.  
+**Run**:  
+`cargo install dzmba-cc_cost_statusline`
 
 #### From Source
 
 ```pwsh
-cargo install dzmba-cc_cost_statusline    # from crates.io
-~/.cargo/bin/cc_cost_statusline --setup
-
-# --- or ---
 cargo install --git https://github.com/DerekZiemba/cc_cost_statusline
 ~/.cargo/bin/cc_cost_statusline --setup
 
