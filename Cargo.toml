@@ -10,7 +10,8 @@ repository = "https://github.com/DerekZiemba/cc_cost_statusline"
 keywords = ["claude", "claude-code", "statusline"]
 categories = ["command-line-utilities"]
 # Crate contents: dotnet/, docs/, scripts/ and the unit tests (`*.test.rs`, cfg(test) only) stay on GitHub.
-include = ["src/**", "!src/**/*.test.rs", "README.md", "CHANGELOG.md", "LICENSE"]
+# Leading `/` anchors to the crate root: bare names match at any depth (e.g. copies under .claude/workspace).
+include = ["/src/**", "!/src/**/*.test.rs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
 
 # The package name carries the `dzmba-` prefix; the command stays `cc_cost_statusline`.
 [[bin]]
