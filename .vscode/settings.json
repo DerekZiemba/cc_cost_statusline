@@ -1,0 +1,11 @@
+{
+  "search.exclude": {
+    ".claude/workspace": false,
+    ".git": true,
+    "target": true,
+    "Cargo.lock": true,
+    
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": { "*.rs": "${capture}.test.rs" }
+}

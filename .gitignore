@@ -1,0 +1,13 @@
+/.claude/tmp/
+/.claude/workspace/
+/.claude/worktree/
+settings.local.json
+
+/target/
+
+*.bak
+*.log
+*.tmp
+
+# Binary crate: Cargo.lock is committed, even if a global excludesfile ignores *.lock.
+!Cargo.lock

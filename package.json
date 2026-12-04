@@ -1,0 +1,10 @@
+{
+  "name": "cc_cost_statusline",
+  "private": true,
+  "description": "Runner for the PowerShell and .NET versions. The Rust version and its version number live in Cargo.toml.",
+  "license": "MIT",
+  "scripts": {
+    "pwsh:install": "pwsh -NoProfile -File scripts/install-legacy.ps1 -Variant pwsh",
+    "install": "pwsh -NoProfile -File scripts/install-legacy.ps1 -Variant dotnet"
+  }
+}

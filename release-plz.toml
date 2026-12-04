@@ -1,0 +1,10 @@
+[workspace]
+# Publishes to crates.io via Trusted Publishing (OIDC from release-plz.yml), no stored registry token.
+# dist creates the GitHub release when the tag is pushed.
+git_release_enable = false
+git_tag_enable = true
+git_tag_name = "v{{ version }}"
+# Tag and publish only after the release PR is merged, not on every push to main.
+release_always = false
+# Binary crate: no public API to check.
+semver_check = false

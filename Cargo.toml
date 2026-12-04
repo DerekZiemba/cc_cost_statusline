@@ -1,0 +1,38 @@
+[package]
+name = "dzmba-cc_cost_statusline"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Fast Claude Code statusline: cost, tokens, cache usage, model, and prompt-cache expiry"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/DerekZiemba/cc_cost_statusline"
+keywords = ["claude", "claude-code", "statusline"]
+categories = ["command-line-utilities"]
+# Crate contents: dotnet/, docs/, scripts/ and the unit tests (`*.test.rs`, cfg(test) only) stay on GitHub.
+include = ["src/**", "!src/**/*.test.rs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+# The package name carries the `dzmba-` prefix; the command stays `cc_cost_statusline`.
+[[bin]]
+name = "cc_cost_statusline"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# preserve_order: `--setup` rewrites settings.json without reordering its keys.
+serde_json = { version = "1", features = ["raw_value", "preserve_order"] }
+
+[target.'cfg(windows)'.dependencies]
+# WSL distro names for mapping a Linux transcript_path (Lxss registry key).
+winreg = "0.56"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+opt-level = "s"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
