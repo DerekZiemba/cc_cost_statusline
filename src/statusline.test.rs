@@ -33,6 +33,18 @@ fn wrong_typed_fields_dont_blank_the_line() {
 }
 
 #[test]
+fn cost_rounds_up_to_whole_cent() {
+  let cost = |c: &str| {
+    let input = format!(r#"{{"cost":{{"total_cost_usd":{c}}}}}"#);
+    strip_ansi(&render_stdin(input.into_bytes()))
+  };
+  assert_eq!(cost("1.23"), "[$1.23]\n");
+  assert_eq!(cost("1.231"), "[$1.24]\n");
+  assert_eq!(cost("1234.5"), "[$1,234.50]\n");
+  assert_eq!(cost("0"), "[$0.00]\n");
+}
+
+#[test]
 fn only_non_json_is_echoed() {
   assert_eq!(render_stdin(b"not json".to_vec()), b"not json");
   assert_eq!(strip_ansi(&render_stdin(b"[1,2]".to_vec())), "[]\n");
