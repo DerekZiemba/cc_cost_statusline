@@ -202,10 +202,7 @@ fn render(input: &Input) -> String {
     let mills = (cost * 1000.0).round() as u64;
     let cents = mills.div_ceil(10);
     line.section();
-    line.color(
-      GREEN,
-      format_args!("${}.{:02}", grouped(cents / 100, ','), cents % 100),
-    );
+    line.color(GREEN, format_args!("${}.{:02}", grouped(cents / 100, ','), cents % 100));
   }
 
   if let Some(window) = &input.context_window {
