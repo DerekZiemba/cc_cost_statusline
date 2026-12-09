@@ -115,5 +115,5 @@ C# was still hard to follow, and .NET always carries a runtime's memory, so this
 - About 2x faster than v3, a third the size, half the working set.
 
 Changes since the .NET versions:
-- Cost shows a third decimal.
+- Cost is rounded up to a whole cent.
 - The usage section is `cached:N; new:M` instead of `read:N; write:N; new:N` ([why](#usage-counts)).

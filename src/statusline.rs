@@ -198,13 +198,11 @@ fn render(input: &Input) -> String {
   line.color(L_PURPLE, "[");
 
   if let Some(cost) = input.cost.as_ref().and_then(|c| c.total_cost_usd) {
-    // Tenths of a cent.
+    // Round to tenths of a cent first to absorb float noise (1.23 * 100 = 123.00000000000001), then up to a whole cent.
     let mills = (cost * 1000.0).round() as u64;
+    let cents = mills.div_ceil(10);
     line.section();
-    line.color(
-      GREEN,
-      format_args!("${}.{:03}", grouped(mills / 1000, ','), mills % 1000),
-    );
+    line.color(GREEN, format_args!("${}.{:02}", grouped(cents / 100, ','), cents % 100));
   }
 
   if let Some(window) = &input.context_window {
