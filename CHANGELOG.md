@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2](https://github.com/DerekZiemba/cc_cost_statusline/compare/v1.0.1...v1.0.2) - 2026-12-09
+
+### Fixed
+
+- *(statusline)* round cost up to a whole cent
+
+### Other
+
+- *(statusline)* apply cargo fmt to cost line
+
 ## [1.0.1](https://github.com/DerekZiemba/cc_cost_statusline/compare/v1.0.0...v1.0.1) - 2026-12-04
 
 ### Fixed
